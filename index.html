@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mohammad Gufran & Rehab Fatema — Wedding Invitation | 13 Jan 2027</title>
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Great+Vibes&family=Jost:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{ --ivory:#FFFBF2; --cream:#FFF6E5; --gold:#C9A96A; --gold2:#B8934A; --emerald:#14342B; --emerald2:#1E4D3F; --sage:#E9EDE3; --blush:#F3E6D8; }
+  *{ -webkit-tap-highlight-color:transparent; }
+  html{ scroll-behavior:smooth; }
+  body{ font-family:'Jost',sans-serif; background:var(--ivory); color:var(--emerald); overflow-x:hidden; }
+  .font-serif-d{ font-family:'Cormorant Garamond',serif; }
+  .font-play{ font-family:'Playfair Display',serif; }
+  .font-script{ font-family:'Great Vibes',cursive; }
+  .font-arabic{ font-family:'Amiri',serif; }
+  .gold-text{ background:linear-gradient(135deg,#8C6B2E 0%,#C9A96A 35%,#F1D9A0 50%,#C9A96A 65%,#8C6B2E 100%); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .arch{ border-radius: 180px 180px 18px 18px; }
+  .arch-sm{ border-radius: 120px 120px 14px 14px; }
+  .pattern-bg{
+    background-image: radial-gradient(circle at 1px 1px, rgba(201,169,106,.18) 1px, transparent 0);
+    background-size: 22px 22px;
+  }
+  .pattern-dark{
+    background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,.07) 1px, transparent 0);
+    background-size: 24px 24px;
+  }
+  .ornament-line{ height:1px; background:linear-gradient(90deg,transparent,#C9A96A,transparent); }
+  .reveal{ opacity:0; transform:translateY(28px); transition:all .9s cubic-bezier(.22,1,.36,1); }
+  .reveal.visible{ opacity:1; transform:translateY(0); }
+  .reveal-left{ opacity:0; transform:translateX(-32px); transition:all .9s cubic-bezier(.22,1,.36,1); }
+  .reveal-left.visible{ opacity:1; transform:translateX(0); }
+  .reveal-right{ opacity:0; transform:translateX(32px); transition:all .9s cubic-bezier(.22,1,.36,1); }
+  .reveal-right.visible{ opacity:1; transform:translateX(0); }
+  .float-slow{ animation: floaty 6s ease-in-out infinite; }
+  @keyframes floaty{ 0%,100%{ transform:translateY(0) } 50%{ transform:translateY(-10px) } }
+  .spin-slow{ animation: spin 22s linear infinite; }
+  @keyframes spin{ to{ transform:rotate(360deg) } }
+  .pulse-seal{ animation: pulseSeal 2.2s ease-in-out infinite; }
+  @keyframes pulseSeal{ 0%,100%{ transform:scale(1); box-shadow:0 0 0 0 rgba(201,169,106,.45)} 50%{ transform:scale(1.04); box-shadow:0 0 0 16px rgba(201,169,106,0)} }
+  .shimmer{ position:relative; overflow:hidden; }
+  .shimmer::after{ content:''; position:absolute; inset:0; background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.55) 50%,transparent 60%); transform:translateX(-120%); animation: shimmer 3.5s infinite; }
+  @keyframes shimmer{ 100%{ transform:translateX(120%) } }
+  .envelope-flap{ transition: transform 1s cubic-bezier(.22,1,.36,1), opacity .8s; transform-origin: top center; }
+  .envelope-open .envelope-flap{ transform: rotateX(180deg); opacity:0; }
+  .envelope-card{ transition: transform 1s cubic-bezier(.22,1,.36,1), opacity .8s; }
+  .envelope-open .envelope-card{ transform: translateY(18px) scale(.96); opacity:0; }
+  .placeholder-box{ border:1.5px dashed #C9A96A; background:rgba(201,169,106,.08); }
+  .card-hover{ transition: all .5s cubic-bezier(.22,1,.36,1); }
+  .card-hover:hover{ transform:translateY(-8px); box-shadow:0 24px 50px -12px rgba(20,52,43,.18); }
+  .btn-gold{ background:linear-gradient(135deg,#14342B,#1E4D3F); color:#F1D9A0; transition:all .35s; }
+  .btn-gold:hover{ background:linear-gradient(135deg,#1E4D3F,#14342B); transform:translateY(-2px); box-shadow:0 12px 24px -8px rgba(20,52,43,.4); }
+  .btn-outline{ border:1px solid #C9A96A; color:#14342B; transition:all .35s; }
+  .btn-outline:hover{ background:#C9A96A; color:white; }
+  input,select,textarea{ outline:none; }
+  input:focus,select:focus,textarea:focus{ border-color:#C9A96A !important; box-shadow:0 0 0 4px rgba(201,169,106,.15); }
+  ::-webkit-scrollbar{ width:8px; } ::-webkit-scrollbar-track{ background:#FFF6E5; } ::-webkit-scrollbar-thumb{ background:#C9A96A; border-radius:99px; }
+  .marquee{ display:flex; gap:2.5rem; animation: marquee 28s linear infinite; width:max-content; }
+  @keyframes marquee{ to{ transform:translateX(-50%) } }
+  .divider-floral{ display:flex; align-items:center; gap:12px; justify-content:center; }
+</style>
+</head>
+<body class="antialiased">
+
+<!-- PETALS CANVAS -->
+<canvas id="petals" class="fixed inset-0 pointer-events-none z-[5] opacity-70"></canvas>
+
+<!-- ENVELOPE OVERLAY -->
+<div id="envelopeOverlay" class="fixed inset-0 z-[100] flex items-center justify-center p-4" style="background: radial-gradient(ellipse at center, #FFF6E5 0%, #F3E6D8 55%, #E9DCC3 100%);">
+  <div class="absolute inset-0 pattern-bg opacity-60"></div>
+  <!-- corner ornaments -->
+  <div class="absolute top-4 left-4 w-24 h-24 border-t-2 border-l-2 border-[#C9A96A]/50 rounded-tl-[40px]"></div>
+  <div class="absolute top-4 right-4 w-24 h-24 border-t-2 border-r-2 border-[#C9A96A]/50 rounded-tr-[40px]"></div>
+  <div class="absolute bottom-4 left-4 w-24 h-24 border-b-2 border-l-2 border-[#C9A96A]/50 rounded-bl-[40px]"></div>
+  <div class="absolute bottom-4 right-4 w-24 h-24 border-b-2 border-r-2 border-[#C9A96A]/50 rounded-br-[40px]"></div>
+
+  <div id="envelopeWrap" class="relative w-full max-w-[520px] text-center">
+    <p class="font-arabic text-2xl md:text-3xl text-[#14342B] mb-2" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+    <p class="tracking-[0.35em] text-[11px] uppercase text-[#8C6B2E] mb-6">You are cordially invited</p>
+
+    <div class="relative mx-auto w-full max-w-[440px]">
+      <!-- envelope body -->
+      <div class="envelope-card relative bg-white rounded-[24px] shadow-[0_30px_80px_-20px_rgba(20,52,43,0.35)] border border-[#C9A96A]/40 overflow-hidden">
+        <div class="absolute inset-3 border border-[#C9A96A]/30 rounded-[18px] pointer-events-none"></div>
+        <div class="px-8 py-12 md:py-14 relative">
+          <div class="w-16 h-16 mx-auto mb-5 rounded-full border border-[#C9A96A] flex items-center justify-center bg-[#FFFBF2]">
+            <span class="font-script text-3xl gold-text leading-none pt-1">G</span>
+          </div>
+          <!-- <p class="text-[11px] tracking-[0.3em] uppercase text-gray-500 mb-3">The Wedding of</p>
+          <h2 class="font-script text-[42px] md:text-[52px] leading-[1.05] gold-text px-2">Mohammad Gufran</h2>
+          <div class="flex items-center justify-center gap-3 my-3">
+            <span class="ornament-line w-16"></span>
+            <span class="font-serif-d italic text-xl text-[#14342B]">&</span>
+            <span class="ornament-line w-16"></span>
+          </div>
+          <h2 class="font-script text-[42px] md:text-[52px] leading-[1.05] gold-text px-2">Rehab Fatema</h2> -->
+          <p class="mt-5 text-sm tracking-[0.25em] uppercase text-[#14342B] font-medium">13 &nbsp;·&nbsp; January &nbsp;·&nbsp; 2027</p>
+          <p class="text-xs text-gray-500 mt-2 tracking-widest">AHMEDABAD &nbsp;•&nbsp; BHAVNAGAR</p>
+        </div>
+        <!-- flap -->
+        <div class="envelope-flap absolute top-0 left-0 right-0 h-[46%] bg-gradient-to-b from-[#14342B] to-[#1E4D3F] flex items-end justify-center pb-4" style="clip-path: polygon(0 0, 100% 0, 50% 100%);">
+          <span class="text-[#F1D9A0] text-[10px] tracking-[0.3em] uppercase mb-1">With Love</span>
+        </div>
+      </div>
+
+      <!-- wax seal -->
+      <button id="openBtn" class="pulse-seal absolute left-1/2 top-[46%] -translate-x-1/2 -translate-y-1/2 w-[76px] h-[76px] rounded-full bg-gradient-to-br from-[#8C6B2E] via-[#C9A96A] to-[#8C6B2E] text-white shadow-xl flex flex-col items-center justify-center border-4 border-white/60 z-10 cursor-pointer">
+        <span class="font-script text-2xl leading-none">G&R</span>
+        <span class="text-[8px] tracking-[0.2em] uppercase mt-0.5">Open</span>
+      </button>
+    </div>
+
+    <p class="mt-8 text-sm text-[#14342B]/70">Tap the seal to open your invitation</p>
+    <p class="text-xs text-gray-400 mt-1">Kindly scroll after opening • Please keep your phone sound on for music</p>
+  </div>
+</div>
+
+<!-- TOP NAV -->
+<header id="topNav" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 -translate-y-full">
+  <div class="mx-auto max-w-6xl px-4">
+    <div class="mt-3 flex items-center justify-between rounded-full bg-white/85 backdrop-blur-xl border border-[#C9A96A]/30 shadow-lg shadow-black/5 px-4 md:px-6 py-2.5">
+      <a href="#home" class="flex items-center gap-2.5">
+        <span class="w-9 h-9 rounded-full bg-[#14342B] text-[#F1D9A0] flex items-center justify-center font-script text-lg leading-none pt-0.5">G</span>
+        <span class="leading-none">
+          <span class="block font-serif-d font-semibold tracking-wide text-[15px]">Gufran <span class="gold-text">&</span> Rehab</span>
+          <span class="block text-[9px] tracking-[0.25em] uppercase text-gray-500 mt-0.5">13 Jan 2027</span>
+        </span>
+      </a>
+      <nav class="hidden md:flex items-center gap-6 text-[13px] tracking-widest uppercase font-medium">
+        <a href="#verse" class="hover:text-[#B8934A] transition">Blessing</a>
+        <a href="#events" class="hover:text-[#B8934A] transition">Events</a>
+        <a href="#venues" class="hover:text-[#B8934A] transition">Venues</a>
+        <a href="#rsvp" class="hover:text-[#B8934A] transition">RSVP</a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <button id="musicBtn" class="w-9 h-9 rounded-full border border-[#C9A96A] flex items-center justify-center hover:bg-[#C9A96A] hover:text-white transition" title="Toggle music">
+          <svg id="musicIcon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+        </button>
+        <button id="shareBtn" class="hidden sm:flex items-center gap-1.5 text-xs tracking-widest uppercase font-semibold px-4 py-2 rounded-full btn-gold">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          Share
+        </button>
+        <a href="#rsvp" class="text-xs tracking-widest uppercase font-semibold px-4 py-2 rounded-full bg-[#C9A96A] text-white hover:bg-[#B8934A] transition">RSVP</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- AUDIO placeholder -->
+<audio id="bgMusic" loop preload="none">
+  <!-- PLACEHOLDER: Replace src with your nasheed / instrumental mp3 link -->
+  <source src="https://cdn.pixabay.com/audio/2022/10/25/audio_946b4a419f.mp3" type="audio/mpeg">
+</audio>
+
+<main id="home" class="relative z-10">
+
+  <!-- HERO -->
+  <section class="relative min-h-screen flex flex-col items-center justify-center px-4 pt-28 pb-16 overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-b from-[#FFF6E5] via-[#FFFBF2] to-[#FFFBF2]"></div>
+    <div class="absolute inset-0 pattern-bg opacity-50"></div>
+    <!-- soft glows -->
+    <div class="absolute -top-20 -left-20 w-[420px] h-[420px] rounded-full bg-[#C9A96A]/15 blur-3xl"></div>
+    <div class="absolute -bottom-24 -right-20 w-[460px] h-[460px] rounded-full bg-[#1E4D3F]/10 blur-3xl"></div>
+
+    <!-- rotating ornament -->
+    <div class="absolute top-24 right-[8%] w-28 h-28 opacity-20 spin-slow hidden md:block">
+      <svg viewBox="0 0 100 100" fill="none" stroke="#C9A96A" stroke-width="1"><circle cx="50" cy="50" r="46" stroke-dasharray="4 6"/><circle cx="50" cy="50" r="34"/><path d="M50 16 L54 46 L84 50 L54 54 L50 84 L46 54 L16 50 L46 46 Z"/></svg>
+    </div>
+    <div class="absolute bottom-32 left-[6%] w-20 h-20 opacity-15 spin-slow hidden md:block" style="animation-direction:reverse">
+      <svg viewBox="0 0 100 100" fill="none" stroke="#14342B" stroke-width="1"><circle cx="50" cy="50" r="46" stroke-dasharray="4 6"/><path d="M50 20 Q65 50 50 80 Q35 50 50 20"/></svg>
+    </div>
+
+    <div class="relative max-w-4xl mx-auto text-center w-full">
+      <div class="reveal visible inline-flex items-center gap-3 rounded-full border border-[#C9A96A]/50 bg-white/70 backdrop-blur px-5 py-2 shadow-sm mb-6">
+        <span class="w-2 h-2 rounded-full bg-[#C9A96A] animate-pulse"></span>
+        <span class="text-[11px] tracking-[0.3em] uppercase font-medium">Bismillah ir-Rahman ir-Rahim</span>
+        <span class="w-2 h-2 rounded-full bg-[#C9A96A] animate-pulse"></span>
+      </div>
+
+      <p class="font-arabic text-3xl md:text-4xl text-[#14342B] mb-3" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+      <p class="tracking-[0.35em] text-[11px] md:text-xs uppercase text-[#8C6B2E] mb-8">Together with their families, request the honour of your presence</p>
+
+      <!-- Arch frame -->
+      <div class="relative mx-auto max-w-[680px]">
+        <div class="absolute -inset-3 arch border border-[#C9A96A]/40 pointer-events-none"></div>
+        <div class="absolute -inset-6 arch border border-[#C9A96A]/20 pointer-events-none hidden sm:block"></div>
+        <div class="arch bg-white/80 backdrop-blur border border-[#C9A96A]/30 shadow-[0_30px_80px_-30px_rgba(20,52,43,0.35)] px-6 py-12 md:py-16 relative overflow-hidden">
+          <div class="absolute inset-0 pattern-bg opacity-40"></div>
+          <div class="relative">
+            <div class="flex justify-center mb-5">
+              <div class="w-14 h-14 rounded-full bg-[#14342B] flex items-center justify-center shadow-lg">
+                <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#F1D9A0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+              </div>
+            </div>
+            <p class="text-[11px] tracking-[0.35em] uppercase text-gray-500 mb-4">The Wedding of</p>
+            <h1 class="font-script text-[56px] md:text-[84px] leading-[0.95] gold-text px-2">Mohammad Gufran</h1>
+            <div class="flex items-center justify-center gap-4 my-4">
+              <span class="ornament-line w-20 md:w-28"></span>
+              <span class="w-10 h-10 rounded-full border border-[#C9A96A] bg-[#FFFBF2] flex items-center justify-center font-serif-d italic text-lg text-[#8C6B2E]">&</span>
+              <span class="ornament-line w-20 md:w-28"></span>
+            </div>
+            <h1 class="font-script text-[56px] md:text-[84px] leading-[0.95] gold-text px-2">Rehab Fatema</h1>
+
+            <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-6">
+              <div class="text-center">
+                <p class="font-play text-2xl md:text-3xl font-semibold tracking-wide">Thursday</p>
+                <p class="text-[11px] tracking-[0.3em] uppercase text-gray-500 mt-1">13 January 2027</p>
+              </div>
+              <div class="hidden sm:block w-px h-12 bg-[#C9A96A]/50"></div>
+              <div class="text-center">
+                <p class="font-serif-d text-lg italic text-[#14342B]">Ahmedabad • Bhavnagar</p>
+                <p class="text-[11px] tracking-[0.3em] uppercase text-gray-500 mt-1">Gujarat, India</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CTA -->
+      <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-3">
+        <a href="#events" class="shimmer w-full sm:w-auto px-8 py-3.5 rounded-full btn-gold text-sm tracking-[0.2em] uppercase font-semibold flex items-center justify-center gap-2">
+          View Celebrations
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+        <button onclick="addToCalendarMain()" class="w-full sm:w-auto px-8 py-3.5 rounded-full btn-outline text-sm tracking-[0.2em] uppercase font-semibold flex items-center justify-center gap-2 bg-white/70 backdrop-blur">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg>
+          Add to Calendar
+        </button>
+      </div>
+
+      <div class="mt-10 flex items-center justify-center gap-2 text-[#8C6B2E]">
+        <span class="text-xs tracking-[0.3em] uppercase">Scroll to explore</span>
+        <svg class="animate-bounce" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="bg-[#14342B] text-[#F1D9A0] py-3 overflow-hidden border-y border-[#C9A96A]/40">
+    <div class="marquee font-serif-d italic text-sm md:text-base tracking-wide">
+      <span>✦ &nbsp;Barakallahu Lakuma Wa Baraka Alaikuma Wa Jama'a Bainkuma Fi Khair</span>
+      <span>✦ &nbsp;Mohammad Gufran & Rehab Fatema</span>
+      <span>✦ &nbsp;13 January 2027</span>
+      <span>✦ &nbsp;Ahmedabad • Bhavnagar</span>
+      <span>✦ &nbsp;Barakallahu Lakuma Wa Baraka Alaikuma Wa Jama'a Bainkuma Fi Khair</span>
+      <span>✦ &nbsp;Mohammad Gufran & Rehab Fatema</span>
+      <span>✦ &nbsp;13 January 2027</span>
+      <span>✦ &nbsp;Ahmedabad • Bhavnagar</span>
+    </div>
+  </div>
+
+  <!-- VERSE -->
+  <section id="verse" class="relative py-20 md:py-28 px-4">
+    <div class="max-w-3xl mx-auto text-center">
+      <div class="reveal">
+        <p class="text-[11px] tracking-[0.35em] uppercase text-[#8C6B2E] mb-4">A Blessed Union</p>
+        <div class="divider-floral mb-8">
+          <span class="ornament-line w-24"></span>
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="#C9A96A"><path d="M12 2l2.4 7.2H22l-6 4.4 2.3 7.4-6.3-4.6-6.3 4.6L8 13.6 2 9.2h7.6z"/></svg>
+          <span class="ornament-line w-24"></span>
+        </div>
+        <p class="font-arabic text-[26px] md:text-[34px] leading-[1.9] text-[#14342B]" dir="rtl">وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً</p>
+        <blockquote class="mt-6 font-serif-d text-xl md:text-2xl italic leading-relaxed text-gray-700">
+          "And of His signs is that He created for you from yourselves mates that you may find tranquillity in them, and He placed between you affection and mercy."
+        </blockquote>
+        <p class="mt-4 text-xs tracking-[0.3em] uppercase text-[#8C6B2E] font-semibold">Surah Ar-Rum &nbsp;•&nbsp; 30 : 21</p>
+      </div>
+
+      <div class="reveal mt-12 grid sm:grid-cols-2 gap-5 text-left">
+        <div class="rounded-3xl bg-white border border-[#C9A96A]/30 p-6 shadow-sm card-hover">
+          <div class="w-11 h-11 rounded-full bg-[#FFF6E5] border border-[#C9A96A]/40 flex items-center justify-center mb-4">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8C6B2E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+          </div>
+          <h3 class="font-serif-d font-semibold text-xl">With Gratitude</h3>
+          <p class="text-sm text-gray-600 mt-2 leading-relaxed">We are honoured to welcome you to the wedding ceremony as they begin their journey together in faith and love. Thank you for being part of this blessed occasion.</p>
+        </div>
+        <div class="rounded-3xl bg-[#14342B] text-white p-6 shadow-lg card-hover pattern-dark">
+          <div class="w-11 h-11 rounded-full bg-white/10 border border-[#C9A96A]/50 flex items-center justify-center mb-4">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F1D9A0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h3 class="font-serif-d font-semibold text-xl text-[#F1D9A0]">Your Duas Matter Most</h3>
+          <p class="text-sm text-white/80 mt-2 leading-relaxed">Your heartfelt duas and loving presence are all we cherish as we begin this new journey. Please keep the couple in your prayers.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COUNTDOWN -->
+  <section class="relative py-16 md:py-20 px-4 bg-gradient-to-b from-white to-[#FFF6E5] border-y border-[#C9A96A]/20 overflow-hidden">
+    <div class="absolute inset-0 pattern-bg opacity-30"></div>
+    <div class="relative max-w-4xl mx-auto text-center">
+      <div class="reveal">
+        <p class="text-[11px] tracking-[0.35em] uppercase text-[#8C6B2E] mb-3">Counting Down to Forever</p>
+        <h2 class="font-play text-3xl md:text-5xl font-semibold">Our Special Day <span class="gold-text">Begins In</span></h2>
+        <p class="text-sm text-gray-500 mt-3">Mehfil & Dawat — 12 January 2027, 8:00 PM onwards I.A</p>
+      </div>
+
+      <div class="reveal mt-10 grid grid-cols-4 gap-3 md:gap-5 max-w-2xl mx-auto">
+        <div class="rounded-3xl bg-[#14342B] text-white py-6 md:py-8 shadow-xl relative overflow-hidden">
+          <div class="absolute inset-0 pattern-dark"></div>
+          <p id="cdDays" class="relative font-play text-4xl md:text-6xl font-bold text-[#F1D9A0]">00</p>
+          <p class="relative text-[10px] md:text-xs tracking-[0.3em] uppercase mt-2 text-white/70">Days</p>
+        </div>
+        <div class="rounded-3xl bg-white border border-[#C9A96A]/40 py-6 md:py-8 shadow-lg">
+          <p id="cdHours" class="font-play text-4xl md:text-6xl font-bold text-[#14342B]">00</p>
+          <p class="text-[10px] md:text-xs tracking-[0.3em] uppercase mt-2 text-gray-500">Hours</p>
+        </div>
+        <div class="rounded-3xl bg-white border border-[#C9A96A]/40 py-6 md:py-8 shadow-lg">
+          <p id="cdMins" class="font-play text-4xl md:text-6xl font-bold text-[#14342B]">00</p>
+          <p class="text-[10px] md:text-xs tracking-[0.3em] uppercase mt-2 text-gray-500">Minutes</p>
+        </div>
+        <div class="rounded-3xl bg-gradient-to-br from-[#C9A96A] to-[#B8934A] text-white py-6 md:py-8 shadow-xl">
+          <p id="cdSecs" class="font-play text-4xl md:text-6xl font-bold">00</p>
+          <p class="text-[10px] md:text-xs tracking-[0.3em] uppercase mt-2 text-white/80">Seconds</p>
+        </div>
+      </div>
+
+      <div class="reveal mt-8 flex flex-wrap justify-center gap-3">
+        <button onclick="addToCalendarMain()" class="px-6 py-3 rounded-full btn-gold text-xs tracking-[0.2em] uppercase font-semibold">Save the Date — 13 Jan 2027</button>
+        <a href="#events" class="px-6 py-3 rounded-full btn-outline bg-white text-xs tracking-[0.2em] uppercase font-semibold">See All Events</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- INVITATION FROM FAMILIES -->
+  <section class="py-20 md:py-28 px-4">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center reveal mb-12">
+        <p class="text-[11px] tracking-[0.35em] uppercase text-[#8C6B2E] mb-3">With Love & Joy</p>
+        <h2 class="font-play text-3xl md:text-5xl font-semibold">An Invitation From <span class="gold-text">Our Families</span></h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        <!-- Groom side -->
+        <div class="reveal-left rounded-[28px] bg-white border border-[#C9A96A]/30 shadow-lg overflow-hidden card-hover">
+          <div class="bg-[#14342B] px-7 py-5 flex items-center justify-between pattern-dark">
+            <div>
+              <p class="text-[10px] tracking-[0.3em] uppercase text-[#F1D9A0]/80">Groom's Family</p>
+              <h3 class="font-serif-d text-2xl text-white font-semibold mt-1">Sundrani Family</h3>
+            </div>
+            <span class="w-12 h-12 rounded-full bg-white/10 border border-[#C9A96A]/50 flex items-center justify-center font-script text-2xl text-[#F1D9A0]">G</span>
+          </div>
+          <div class="p-7">
+            <p class="text-sm leading-relaxed text-gray-600">With the blessings of Allah (SWT), <span class="font-semibold text-[#14342B]">Aliraza Mohammad Ali Sundrani</span> cordially invites you to grace the wedding of his beloved son.</p>
+            <div class="mt-5 rounded-2xl bg-[#FFFBF2] border border-[#C9A96A]/30 p-5">
+              <p class="text-[10px] tracking-[0.25em] uppercase text-[#8C6B2E] font-semibold mb-2">Host & Address</p>
+              <p class="font-serif-d text-lg font-semibold leading-snug">Aliraza Mohammad Ali Sundrani</p>
+              <p class="text-sm text-gray-600 mt-1 leading-relaxed">E-502, Classic Homes Society,<br>Amber Tower, Sarkhej,<br>Ahmedabad, Gujarat</p>
+              <button onclick="copyText('E-502, Classic Homes Society, Amber Tower, Sarkhej, Ahmedabad')" class="mt-3 text-xs font-semibold tracking-widest uppercase text-[#8C6B2E] flex items-center gap-1.5 hover:underline">
+                <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                Copy Address
+              </button>
+            </div>
+            <div class="mt-5 flex items-center gap-3 text-sm">
+              <span class="w-9 h-9 rounded-full bg-[#FFF6E5] border border-[#C9A96A]/40 flex items-center justify-center shrink-0">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8C6B2E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </span>
+              <span class="text-gray-600">Contact: <span class="placeholder-box px-2 py-0.5 rounded-md text-[#8C6B2E] font-medium text-xs">+91 9276103345</span></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bride side placeholder -->
+        <div class="reveal-right rounded-[28px] bg-white border border-[#C9A96A]/30 shadow-lg overflow-hidden card-hover">
+          <div class="bg-gradient-to-r from-[#8C6B2E] to-[#C9A96A] px-7 py-5 flex items-center justify-between">
+            <div>
+              <p class="text-[10px] tracking-[0.3em] uppercase text-white/80">Bride's Family</p>
+              <h3 class="font-serif-d text-2xl text-white font-semibold mt-1">Fatema Family</h3>
+            </div>
+            <span class="w-12 h-12 rounded-full bg-white/20 border border-white/50 flex items-center justify-center font-script text-2xl text-white">R</span>
+          </div>
+          <div class="p-7">
+            <p class="text-sm leading-relaxed text-gray-600">With the blessings of Allah (SWT), the family of <span class="placeholder-box px-2 py-0.5 rounded-md text-[#8C6B2E] font-medium text-xs">[Bride's Father Name]</span> cordially invites you to grace the wedding of their beloved daughter <span class="font-semibold text-[#14342B]">Rehab Fatema</span>.</p>
+            <div class="mt-5 rounded-2xl bg-[#FFFBF2] border border-dashed border-[#C9A96A] p-5">
+              <p class="text-[10px] tracking-[0.25em] uppercase text-[#8C6B2E] font-semibold mb-2">Host & Address — Placeholder</p>
+              <p class="font-serif-d text-lg font-semibold leading-snug placeholder-box inline-block px-2 rounded-md">[Father's Full Name]</p>
+              <p class="text-sm text-gray-500 mt-2 leading-relaxed placeholder-box inline-block px-2 py-1 rounded-md">[Add Full Address, City, PIN]</p>
+              <p class="text-xs text-gray-400 mt-3 italic">Replace this box with bride's family details when ready.</p>
+            </div>
+            <div class="mt-5 flex items-center gap-3 text-sm">
+              <span class="w-9 h-9 rounded-full bg-[#FFF6E5] border border-[#C9A96A]/40 flex items-center justify-center shrink-0">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8C6B2E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </span>
+              <span class="text-gray-600">Contact: <span class="placeholder-box px-2 py-0.5 rounded-md text-[#8C6B2E] font-medium text-xs">[Add Mobile Number]</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Couple placeholders -->
+      <div class="reveal mt-6 rounded-[28px] bg-[#14342B] text-white p-7 md:p-10 pattern-dark relative overflow-hidden">
+        <div class="absolute -top-10 -right-10 w-48 h-48 rounded-full bg-[#C9A96A]/20 blur-3xl"></div>
+        <div class="relative grid md:grid-cols-3 gap-8 items-center">
+          <div class="text-center">
+            <div class="w-24 h-24 mx-auto rounded-full border-2 border-dashed border-[#C9A96A]/60 bg-white/5 flex flex-col items-center justify-center">
+              <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#F1D9A0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </div>
+            <p class="font-serif-d text-xl mt-4">Mohammad Gufran</p>
+            <p class="text-xs tracking-[0.25em] uppercase text-[#F1D9A0]/70 mt-1">The Groom</p>
+            <p class="text-xs text-white/50 mt-2 placeholder-box inline-block px-2 py-1 rounded-md border-[#C9A96A]/40 bg-white/5">[Add Photo / Bio]</p>
+          </div>
+          <div class="text-center">
+            <p class="font-script text-5xl gold-text">Together Forever</p>
+            <p class="text-sm text-white/70 mt-3 leading-relaxed max-w-xs mx-auto">Two hearts, one journey. Bound by faith, love and the blessings of our families.</p>
+            <div class="flex justify-center gap-2 mt-5">
+              <span class="px-3 py-1 rounded-full border border-[#C9A96A]/50 text-[10px] tracking-[0.2em] uppercase text-[#F1D9A0]">12 Jan — Mehfil</span>
+              <span class="px-3 py-1 rounded-full border border-[#C9A96A]/50 text-[10px] tracking-[0.2em] uppercase text-[#F1D9A0]">13 Jan — Nikah</span>
+            </div>
+          </div>
+          <div class="text-center">
+            <div class="w-24 h-24 mx-auto rounded-full border-2 border-dashed border-[#C9A96A]/60 bg-white/5 flex flex-col items-center justify-center">
+              <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#F1D9A0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </div>
+            <p class="font-serif-d text-xl mt-4">Rehab Fatema</p>
+            <p class="text-xs tracking-[0.25em] uppercase text-[#F1D9A0]/70 mt-1">The Bride</p>
+            <p class="text-xs text-white/50 mt-2 placeholder-box inline-block px-2 py-1 rounded-md border-[#C9A96A]/40 bg-white/5">[Add Photo / Bio]</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EVENTS -->
+  <section id="events" class="py-20 md:py-28 px-4 bg-white border-y border-[#C9A96A]/20 relative overflow-hidden">
+    <div class="absolute inset-0 pattern-bg opacity-30"></div>
+    <div class="relative max-w-6xl mx-auto">
+      <div class="text-center reveal mb-4">
+        <p class="text-[11px] tracking-[0.35em] uppercase text-[#8C6B2E] mb-3">Celebrations</p>
+        <h2 class="font-play text-3xl md:text-5xl font-semibold">Wedding <span class="gold-text">Events</span></h2>
+        <p class="text-gray-500 mt-3 max-w-xl mx-auto text-sm md:text-base">Join us for three blessed celebrations across Ahmedabad & Bhavnagar. Each moment is a dua, a memory, a beginning.</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6 mt-12">
+        <!-- Mehfil -->
+        <article class="reveal rounded-[28px] bg-[#FFFBF2] border border-[#C9A96A]/40 shadow-lg overflow-hidden card-hover flex flex-col">
+          <div class="relative h-44 bg-gradient-to-br from-[#14342B] to-[#1E4D3F] pattern-dark flex items-end p-6 overflow-hidden">
+            <div class="absolute top-4 right-4 w-16 h-16 rounded-full border border-[#C9A96A]/40 flex items-center justify-center">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F1D9A0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+            </div>
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full bg-[#C9A96A] text-white text-[10px] tracking-[0.25em] uppercase font-bold">Event 01</span>
+              <h3 class="font-serif-d text-3xl text-black font-semibold mt-2">Mehfil & Dawat</h3>
+            </div>
+          </div>
+          <div class="p-6 flex-1 flex flex-col">
+            <div class="flex items-center gap-3 text-sm">
+              <span class="w-9 h-9 rounded-full bg-white border border-[#C9A96A]/40 flex items-center justify-center shrink-0"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8C6B2E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg></span>
+              <div><p class="font-semibold">Tuesday, 12 January 2027</p><p class="text-gray-500 text-xs">8:00 PM onwards</p></div>
+            </div>
+            <div class="flex items-start gap-3 text-sm mt-4">
+              <span class="w-9 h-9 rounded-full bg-white border border-[#C9A96A]/40 flex items-center justify-center shrink-0 mt-0.5"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8C6B2E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
+              <div><p class="font-semibold">Shah-e-Khurasan</p><p class="text-gray-500 text-xs leading-relaxed">Juhapura, Ahmedabad, Gujarat</p></div>
+            </div>
+            <p class="text-sm text-gray-600 leading-relaxed mt-4 flex-1">An evening of nasheeds, soulful mehfil and a warm dawat with loved ones. Come, share in the joy before the big day.</p>
+            <div class="grid grid-cols-2 gap-2 mt-5">
+              <a href="https://www.google.com/maps/search/?api=1&query=Shah-e-Khurasan+Juhapura+Ahmedabad" target="_blank" rel="noopener" class="py-2.5 rounded-full btn-gold text-[11px] tracking-[0.15em] uppercase font-bold text-center">View Map</a>
+              <button onclick="downloadICS('Mehfil & Dawat — Gufran weds Rehab','20270112T143000Z','20270112T183000Z','Shah-e-Khurasan, Juhapura, Ahmedabad','Mehfil and Dawat for Mohammad Gufran & Rehab Fatema wedding.')" class="py-2.5 rounded-full btn-outline bg-white text-[11px] tracking-[0.15em] uppercase font-bold">Add to Calendar</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Nikah -->
+        <article class="reveal rounded-[28px] bg-[#14342B] text-white shadow-2xl overflow-hidden card-hover flex flex-col relative md:-translate-y-4 border border-[#C9A96A]/40">
+          <div class="absolute top-0 left-1/2 -translate-x-1/2 bg-[#C9A96A] text-white text-[10px] tracking-[0.25em] uppercase font-bold px-4 py-1.5 rounded-b-full z-10">The Sacred Ceremony</div>
+          <div class="relative h-44 bg-gradient-to-br from-[#0E2A22] to-[#14342B] pattern-dark flex items-end p-6 overflow-hidden pt-10">
+            <div class="absolute top-8 right-4 w-16 h-16 rounded-full border border-[#C9A96A]/50 flex items-center justify-center">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F1D9A0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+            </div>
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full bg-white/15 border border-[#C9A96A]/50 text-[#F1D9A0] text-[10px] tracking-[0.25em] uppercase font-bold">Event 02</span>
+              <h3 class="font-serif-d text-3xl font-semibold mt-2">Nikah Ceremony</h3>
+            </div>
+          </div>
+          <div class="p-6 flex-1 flex flex-col">
+            <div class="flex items-center gap-3 text-sm">
+              <span class="w-9 h-9 rounded-full bg-white/10 border border-[#C9A96A]/50 flex items-center justify-center shrink-0"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F1D9A0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg></span>
+              <div><p class="font-semibold">Wednesday, 13 January 2027</p><p class="text-white/60 text-xs">I.A. at 7:30 PM</p></div>
+            </div>
+            <div class="flex items-start gap-3 text-sm mt-4">
+              <span class="w-9 h-9 rounded-full bg-white/10 border border-[#C9A96A]/50 flex items-center justify-center shrink-0 mt-0.5"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F1D9A0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
+              <div><p class="font-semibold">Town Hall, Moti Baug</p><p class="text-white/60 text-xs leading-relaxed">Bhavnagar, Gujarat</p></div>
+            </div>
+            <p class="text-sm text-white/75 leading-relaxed mt-4 flex-1">The beginning of a beautiful journey together. Witness the sacred Nikah and shower the couple with your duas.</p>
+            <div class="grid grid-cols-2 gap-2 mt-5">
+              <a href="https://www.google.com/maps/search/?api=1&query=Town+Hall+Moti+Baug+Bhavnagar" target="_blank" rel="noopener" class="py-2.5 rounded-full bg-[#C9A96A] text-white text-[11px] tracking-[0.15em] uppercase font-bold text-center hover:bg-[#B8934A] transition">View Map</a>
+              <button onclick="downloadICS('Nikah Ceremony — Gufran weds Rehab','20270113T140000Z','20270113T160000Z','Town Hall, Moti Baug, Bhavnagar','Nikah Ceremony for Mohammad Gufran & Rehab Fatema.')" class="py-2.5 rounded-full border border-[#C9A96A]/60 text-[#F1D9A0] text-[11px] tracking-[0.15em] uppercase font-bold hover:bg-white/10 transition">Add to Calendar</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Dinner -->
+        <article class="reveal rounded-[28px] bg-[#FFFBF2] border border-[#C9A96A]/40 shadow-lg overflow-hidden card-hover flex flex-col">
+          <div class="relative h-44 bg-gradient-to-br from-[#8C6B2E] to-[#C9A96A] flex items-end p-6 overflow-hidden">
+            <div class="absolute inset-0 pattern-dark opacity-40"></div>
+            <div class="absolute top-4 right-4 w-16 h-16 rounded-full border border-white/40 flex items-center justify-center">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>
+            </div>
+            <div class="relative">
+              <span class="inline-block px-3 py-1 rounded-full bg-white text-[#8C6B2E] text-[10px] tracking-[0.25em] uppercase font-bold">Event 03</span>
+              <h3 class="font-serif-d text-3xl text-white font-semibold mt-2">Dinner Reception</h3>
+            </div>
+          </div>
+          <div class="p-6 flex-1 flex flex-col">
+            <div class="flex items-center gap-3 text-sm">
+              <span class="w-9 h-9 rounded-full bg-white border border-[#C9A96A]/40 flex items-center justify-center shrink-0"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8C6B2E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg></span>
+              <div><p class="font-semibold">Wednesday, 13 January 2027</p><p class="text-gray-500 text-xs">I.A. at 9:30 PM</p></div>
+            </div>
+            <div class="flex items-start gap-3 text-sm mt-4">
+              <span class="w-9 h-9 rounded-full bg-white border border-[#C9A96A]/40 flex items-center justify-center shrink-0 mt-0.5"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8C6B2E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
+              <div><p class="font-semibold">Town Hall, Moti Baug</p><p class="text-gray-500 text-xs leading-relaxed">Bhavnagar, Gujarat</p></div>
+            </div>
+            <p class="text-sm text-gray-600 leading-relaxed mt-4 flex-1">Immediately following the Nikah, join us for a celebratory dinner. Good food, great company, and heartfelt blessings.</p>
+            <div class="grid grid-cols-2 gap-2 mt-5">
+              <a href="https://www.google.com/maps/search/?api=1&query=Town+Hall+Moti+Baug+Bhavnagar" target="_blank" rel="noopener" class="py-2.5 rounded-full btn-gold text-[11px] tracking-[0.15em] uppercase font-bold text-center">View Map</a>
+              <button onclick="downloadICS('Dinner Reception — Gufran weds Rehab','20270113T160000Z','20270113T193000Z','Town Hall, Moti Baug, Bhavnagar','Dinner following Nikah Ceremony.')" class="py-2.5 rounded-full btn-outline bg-white text-[11px] tracking-[0.15em] uppercase font-bold">Add to Calendar</button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Walima Placeholder -->
+      <div class="reveal mt-6 rounded-[28px] border-2 border-dashed border-[#C9A96A]/60 bg-[#FFFBF2]/70 p-7 md:p-8 flex flex-col md:flex-row items-center gap-6">
+        <div class="w-16 h-16 rounded-full bg-white border border-[#C9A96A]/40 flex items-center justify-center shrink-0 float-slow">
+          <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#8C6B2E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 7.2H22l-6 4.4 2.3 7.4-6.3-4.6-6.3 4.6L8 13.6 2 9.2h7.6z"/></svg>
+        </div>
+        <div class="flex-1 text-center md:text-left">
+          <p class="text-[10px] tracking-[0.3em] uppercase text-[#8C6B2E] font-bold">Placeholder — To Be Announced</p>
+          <h3 class="font-serif-d text-2xl font-semibold mt-1">Walima / Main Wedding Day — 13 January 2027</h3>
+          <p class="text-sm text-gray-600 mt-2 leading-relaxed">Details for the Walima on <span class="font-semibold">Thursday, 13 January 2027</span> will be updated here. <span class="placeholder-box px-2 py-0.5 rounded-md text-xs text-[#8C6B2E]">[Add Venue, Time & Address]</span></p>
+        </div>
+        <button onclick="showToast('Walima details coming soon. Stay tuned!')" class="px-6 py-3 rounded-full btn-outline bg-white text-xs tracking-[0.2em] uppercase font-bold shrink-0">Notify Me</button>
+      </div>
+
+      <!-- Timeline strip -->
+      <div class="reveal mt-12 rounded-[28px] bg-white border border-[#C9A96A]/30 shadow-sm p-6 md:p-8">
+        <h3 class="font-serif-d text-xl font-semibold text-center mb-6">Celebration Timeline</h3>
+        <div class="relative">
+          <div class="absolute left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-[#C9A96A] to-transparent hidden md:block"></div>
+          <div class="space-y-6 md:space-y-0 md:grid md:grid-cols-3 md:gap-6">
+            <div class="text-center md:text-right">
+              <span class="inline-flex w-10 h-10 rounded-full bg-[#14342B] text-[#F1D9A0] items-center justify-center font-serif-d font-bold text-sm">12</span>
+              <p class="font-semibold mt-2">12 Jan • 8:00 PM</p>
+              <p class="text-xs text-gray-500">Mehfil & Dawat<br>Shah-e-Khurasan, Juhapura</p>
+            </div>
+            <div class="text-center">
+              <span class="inline-flex w-10 h-10 rounded-full bg-[#C9A96A] text-white items-center justify-center font-serif-d font-bold text-sm">13</span>
+              <p class="font-semibold mt-2">13 Jan • 7:30 PM</p>
+              <p class="text-xs text-gray-500">Nikah Ceremony<br>Town Hall, Bhavnagar</p>
+            </div>
+            <div class="text-center md:text-left">
+              <span class="inline-flex w-10 h-10 rounded-full bg-white border-2 border-dashed border-[#C9A96A] text-[#8C6B2E] items-center justify-center font-serif-d font-bold text-sm">14</span>
+              <p class="font-semibold mt-2">13 Jan • TBA</p>
+              <p class="text-xs text-gray-500">Walima (Placeholder)<br>[Venue to be added]</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VENUES -->
+  <section id="venues" class="py-20 md:py-28 px-4">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center reveal mb-12">
+        <p class="text-[11px] tracking-[0.35em] uppercase text-[#8C6B2E] mb-3">Find Us</p>
+        <h2 class="font-play text-3xl md:text-5xl font-semibold">Venues & <span class="gold-text">Directions</span></h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="reveal-left rounded-[28px] overflow-hidden bg-white border border-[#C9A96A]/30 shadow-lg card-hover">
+          <div class="h-52 bg-gradient-to-br from-[#E9EDE3] to-[#FFF6E5] relative flex items-center justify-center overflow-hidden">
+            <div class="absolute inset-0 pattern-bg opacity-60"></div>
+            <div class="relative text-center px-6">
+              <div class="w-14 h-14 mx-auto rounded-full bg-[#14342B] flex items-center justify-center shadow-lg float-slow">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F1D9A0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <p class="font-serif-d text-2xl font-semibold mt-4">Shah-e-Khurasan</p>
+              <p class="text-xs tracking-[0.25em] uppercase text-gray-500 mt-1">Juhapura, Ahmedabad</p>
+            </div>
+            <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-white/90 text-[10px] tracking-[0.2em] uppercase font-bold text-[#14342B] shadow">12 Jan • Mehfil</span>
+          </div>
+          <div class="p-6">
+            <p class="text-sm text-gray-600 leading-relaxed">Host venue for Mehfil & Dawat on 12 January 2027 at 8:00 PM. Ample parking available nearby.</p>
+            <div class="mt-4 rounded-2xl bg-[#FFFBF2] border border-[#C9A96A]/30 p-4 text-sm">
+              <p class="text-[10px] tracking-[0.25em] uppercase text-[#8C6B2E] font-bold mb-1">Address</p>
+              <p>Shah-e-Khurasan, Juhapura, Ahmedabad, Gujarat</p>
+              <p class="text-xs text-gray-400 mt-1 placeholder-box inline-block px-2 py-0.5 rounded-md">[Add Landmark / Parking Note]</p>
+            </div>
+            <div class="flex gap-2 mt-5">
+              <a href="https://www.google.com/maps/search/?api=1&query=Shah-e-Khurasan+Juhapura+Ahmedabad" target="_blank" rel="noopener" class="flex-1 py-3 rounded-full btn-gold text-xs tracking-[0.18em] uppercase font-bold text-center">Open in Maps</a>
+              <button onclick="copyText('Shah-e-Khurasan, Juhapura, Ahmedabad')" class="px-5 py-3 rounded-full btn-outline bg-white text-xs tracking-[0.18em] uppercase font-bold">Copy</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal-right rounded-[28px] overflow-hidden bg-white border border-[#C9A96A]/30 shadow-lg card-hover">
+          <div class="h-52 bg-gradient-to-br from-[#14342B] to-[#1E4D3F] relative flex items-center justify-center overflow-hidden pattern-dark">
+            <div class="relative text-center px-6">
+              <div class="w-14 h-14 mx-auto rounded-full bg-[#C9A96A] flex items-center justify-center shadow-lg float-slow">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <p class="font-serif-d text-2xl font-semibold mt-4 text-white">Town Hall, Moti Baug</p>
+              <p class="text-xs tracking-[0.25em] uppercase text-[#F1D9A0]/80 mt-1">Bhavnagar, Gujarat</p>
+            </div>
+            <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-[#C9A96A] text-white text-[10px] tracking-[0.2em] uppercase font-bold shadow">13 Jan • Nikah & Dinner</span>
+          </div>
+          <div class="p-6">
+            <p class="text-sm text-gray-600 leading-relaxed">Venue for Nikah Ceremony (7:30 PM) & Dinner (9:30 PM) on 13 January 2027.</p>
+            <div class="mt-4 rounded-2xl bg-[#FFFBF2] border border-[#C9A96A]/30 p-4 text-sm">
+              <p class="text-[10px] tracking-[0.25em] uppercase text-[#8C6B2E] font-bold mb-1">Address</p>
+              <p>Town Hall, Moti Baug, Bhavnagar, Gujarat</p>
+              <p class="text-xs text-gray-400 mt-1 placeholder-box inline-block px-2 py-0.5 rounded-md">[Add Landmark / Parking Note]</p>
+            </div>
+            <div class="flex gap-2 mt-5">
+              <a href="https://www.google.com/maps/search/?api=1&query=Town+Hall+Moti+Baug+Bhavnagar" target="_blank" rel="noopener" class="flex-1 py-3 rounded-full btn-gold text-xs tracking-[0.18em] uppercase font-bold text-center">Open in Maps</a>
+              <button onclick="copyText('Town Hall, Moti Baug, Bhavnagar')" class="px-5 py-3 rounded-full btn-outline bg-white text-xs tracking-[0.18em] uppercase font-bold">Copy</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dress code + Gifts -->
+      <div class="grid md:grid-cols-2 gap-6 mt-6">
+        <div class="reveal rounded-[28px] bg-white border border-[#C9A96A]/30 p-7 shadow-sm card-hover">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="w-11 h-11 rounded-full bg-[#FFF6E5] border border-[#C9A96A]/40 flex items-center justify-center">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8C6B2E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg>
+            </span>
+            <h3 class="font-serif-d text-2xl font-semibold">Dress Code</h3>
+          </div>
+          <p class="text-sm text-gray-600 italic font-serif-d text-base">"We can't wait to celebrate our special day with you in style! Here is a little guide for our favourite people."</p>
+          <div class="grid grid-cols-2 gap-3 mt-5">
+            <div class="rounded-2xl bg-[#FFFBF2] border border-[#C9A96A]/30 p-4">
+              <p class="text-[10px] tracking-[0.25em] uppercase font-bold text-[#8C6B2E]">Women</p>
+              <p class="text-sm mt-2 leading-relaxed">Elegant formal attire in pastel or jewel tones</p>
+              <p class="text-xs text-gray-400 mt-2 placeholder-box inline-block px-2 py-0.5 rounded-md">[Add Colour Palette]</p>
+            </div>
+            <div class="rounded-2xl bg-[#FFFBF2] border border-[#C9A96A]/30 p-4">
+              <p class="text-[10px] tracking-[0.25em] uppercase font-bold text-[#8C6B2E]">Men</p>
+              <p class="text-sm mt-2 leading-relaxed">Suit or traditional formal wear</p>
+              <p class="text-xs text-gray-400 mt-2 placeholder-box inline-block px-2 py-0.5 rounded-md">[Add Colour Palette]</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal rounded-[28px] bg-[#14342B] text-white p-7 shadow-lg pattern-dark card-hover">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="w-11 h-11 rounded-full bg-white/10 border border-[#C9A96A]/50 flex items-center justify-center">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F1D9A0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="12" x="2" y="7" rx="2"/><circle cx="12" cy="13" r="2"/><path d="M12 7v4"/></svg>
+            </span>
+            <h3 class="font-serif-d text-2xl font-semibold text-[#F1D9A0]">Gifts & Duas</h3>
+          </div>
+          <p class="text-sm text-white/80 leading-relaxed">"No gift is better than your blessings. Your heartfelt duas and loving presence are all we cherish as we begin this new journey."</p>
+          <p class="font-arabic text-xl text-[#F1D9A0] mt-4 leading-relaxed" dir="rtl">بَارَكَ اللَّهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ</p>
+          <p class="text-xs text-white/50 mt-1 italic">"May Allah bless you both, bless upon you, and join you together in goodness."</p>
+          <div class="mt-5 rounded-2xl border border-dashed border-[#C9A96A]/50 bg-white/5 p-4">
+            <p class="text-[10px] tracking-[0.25em] uppercase text-[#F1D9A0] font-bold">Placeholder</p>
+            <p class="text-xs text-white/60 mt-1">[Add registry / account details if you wish, or keep as duas-only]</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY PLACEHOLDER -->
+  <section class="py-16 px-4 bg-white border-y border-[#C9A96A]/20">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center reveal mb-10">
+        <p class="text-[11px] tracking-[0.35em] uppercase text-[#8C6B2E] mb-3">Memories</p>
+        <h2 class="font-play text-3xl md:text-4xl font-semibold">Our <span class="gold-text">Gallery</span></h2>
+        <p class="text-sm text-gray-500 mt-2">Photos will be added here after the celebrations.</p>
+      </div>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
+        <div class="reveal aspect-[3/4] rounded-3xl bg-[#FFFBF2] border-2 border-dashed border-[#C9A96A]/50 flex flex-col items-center justify-center p-4 text-center card-hover">
+          <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C9A96A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+          <p class="text-xs font-semibold tracking-widest uppercase mt-3 text-[#8C6B2E]">Photo 01</p>
+          <p class="text-[11px] text-gray-400 mt-1">[Add Image]</p>
+        </div>
+        <div class="reveal aspect-[3/4] rounded-3xl bg-[#FFFBF2] border-2 border-dashed border-[#C9A96A]/50 flex flex-col items-center justify-center p-4 text-center card-hover">
+          <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C9A96A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+          <p class="text-xs font-semibold tracking-widest uppercase mt-3 text-[#8C6B2E]">Photo 02</p>
+          <p class="text-[11px] text-gray-400 mt-1">[Add Image]</p>
+        </div>
+        <div class="reveal aspect-[3/4] rounded-3xl bg-[#FFFBF2] border-2 border-dashed border-[#C9A96A]/50 flex flex-col items-center justify-center p-4 text-center card-hover">
+          <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C9A96A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+          <p class="text-xs font-semibold tracking-widest uppercase mt-3 text-[#8C6B2E]">Photo 03</p>
+          <p class="text-[11px] text-gray-400 mt-1">[Add Image]</p>
+        </div>
+        <div class="reveal aspect-[3/4] rounded-3xl bg-[#FFFBF2] border-2 border-dashed border-[#C9A96A]/50 flex flex-col items-center justify-center p-4 text-center card-hover">
+          <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C9A96A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+          <p class="text-xs font-semibold tracking-widest uppercase mt-3 text-[#8C6B2E]">Photo 04</p>
+          <p class="text-[11px] text-gray-400 mt-1">[Add Image]</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RSVP -->
+  <section id="rsvp" class="py-20 md:py-28 px-4 relative overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-b from-[#FFFBF2] to-[#FFF6E5]"></div>
+    <div class="absolute inset-0 pattern-bg opacity-40"></div>
+    <div class="relative max-w-3xl mx-auto">
+      <div class="text-center reveal mb-10">
+        <p class="text-[11px] tracking-[0.35em] uppercase text-[#8C6B2E] mb-3">Kindly Respond</p>
+        <h2 class="font-play text-3xl md:text-5xl font-semibold">Will You <span class="gold-text">Join Us?</span></h2>
+        <p class="text-gray-500 mt-3 text-sm md:text-base">Please let us know by <span class="font-semibold text-[#14342B]">20 December 2026</span> <span class="placeholder-box px-2 py-0.5 rounded-md text-xs text-[#8C6B2E]">[Update RSVP Deadline]</span></p>
+      </div>
+
+      <div class="reveal rounded-[28px] bg-white border border-[#C9A96A]/40 shadow-[0_30px_80px_-30px_rgba(20,52,43,0.3)] overflow-hidden">
+        <div class="bg-[#14342B] px-7 py-5 pattern-dark flex items-center justify-between">
+          <div>
+            <h3 class="font-serif-d text-2xl text-white font-semibold">RSVP Form</h3>
+            <p class="text-xs text-[#F1D9A0]/80 tracking-widest uppercase mt-0.5">We can't wait to celebrate with you</p>
+          </div>
+          <span class="w-12 h-12 rounded-full bg-white/10 border border-[#C9A96A]/50 flex items-center justify-center">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F1D9A0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+          </span>
+        </div>
+
+        <form id="rsvpForm" class="p-7 md:p-8 space-y-5">
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="text-xs tracking-[0.2em] uppercase font-bold text-[#8C6B2E]">Full Name *</label>
+              <input required id="rsvpName" type="text" placeholder="Your name" class="mt-2 w-full rounded-2xl border border-gray-200 bg-[#FFFBF2] px-4 py-3 text-sm transition">
+            </div>
+            <div>
+              <label class="text-xs tracking-[0.2em] uppercase font-bold text-[#8C6B2E]">Mobile Number *</label>
+              <input required id="rsvpPhone" type="tel" placeholder="+91 XXXXX XXXXX" class="mt-2 w-full rounded-2xl border border-gray-200 bg-[#FFFBF2] px-4 py-3 text-sm transition">
+            </div>
+          </div>
+
+          <div>
+            <label class="text-xs tracking-[0.2em] uppercase font-bold text-[#8C6B2E]">Will you attend? *</label>
+            <div class="grid grid-cols-2 gap-3 mt-2">
+              <label class="cursor-pointer">
+                <input type="radio" name="attend" value="Joyfully Accepts" class="peer sr-only" checked>
+                <span class="block text-center rounded-2xl border border-gray-200 bg-[#FFFBF2] px-4 py-3.5 text-sm font-semibold transition peer-checked:bg-[#14342B] peer-checked:text-[#F1D9A0] peer-checked:border-[#14342B]">Joyfully Accepts</span>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="attend" value="Regretfully Declines" class="peer sr-only">
+                <span class="block text-center rounded-2xl border border-gray-200 bg-[#FFFBF2] px-4 py-3.5 text-sm font-semibold transition peer-checked:bg-[#14342B] peer-checked:text-[#F1D9A0] peer-checked:border-[#14342B]">Regretfully Declines</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="text-xs tracking-[0.2em] uppercase font-bold text-[#8C6B2E]">Number of Guests</label>
+              <select id="rsvpGuests" class="mt-2 w-full rounded-2xl border border-gray-200 bg-[#FFFBF2] px-4 py-3 text-sm transition">
+                <option>1</option><option>2</option><option>3</option><option>4</option><option>5+</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-xs tracking-[0.2em] uppercase font-bold text-[#8C6B2E]">Which Event?</label>
+              <select id="rsvpEvent" class="mt-2 w-full rounded-2xl border border-gray-200 bg-[#FFFBF2] px-4 py-3 text-sm transition">
+                <option>All Events</option><option>Mehfil & Dawat (12 Jan)</option><option>Nikah & Dinner (13 Jan)</option><option>Walima (13 Jan)</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="text-xs tracking-[0.2em] uppercase font-bold text-[#8C6B2E]">Message / Dua for the Couple</label>
+            <textarea id="rsvpMsg" rows="3" placeholder="Write your blessings..." class="mt-2 w-full rounded-2xl border border-gray-200 bg-[#FFFBF2] px-4 py-3 text-sm transition resize-none"></textarea>
+          </div>
+
+          <button type="submit" class="w-full py-4 rounded-full btn-gold text-sm tracking-[0.25em] uppercase font-bold flex items-center justify-center gap-2">
+            Send RSVP
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+          </button>
+          <p class="text-[11px] text-gray-400 text-center">Your response will be saved on this device. Connect to Google Forms / WhatsApp later if needed.</p>
+        </form>
+
+        <div id="rsvpSuccess" class="hidden p-8 md:p-10 text-center">
+          <div class="w-20 h-20 mx-auto rounded-full bg-[#14342B] flex items-center justify-center shadow-lg">
+            <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#F1D9A0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          </div>
+          <h3 class="font-serif-d text-3xl font-semibold mt-5">JazakAllah Khair!</h3>
+          <p id="successText" class="text-sm text-gray-600 mt-2 leading-relaxed max-w-md mx-auto"></p>
+          <div class="flex flex-col sm:flex-row gap-3 justify-center mt-6">
+            <button onclick="resetRSVP()" class="px-6 py-3 rounded-full btn-outline bg-white text-xs tracking-[0.2em] uppercase font-bold">Send Another</button>
+            <button onclick="shareInvite()" class="px-6 py-3 rounded-full btn-gold text-xs tracking-[0.2em] uppercase font-bold">Share Invitation</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact placeholders -->
+      <div class="reveal mt-6 grid sm:grid-cols-3 gap-3">
+        <div class="rounded-3xl bg-white border border-[#C9A96A]/30 p-5 text-center">
+          <p class="text-[10px] tracking-[0.25em] uppercase text-[#8C6B2E] font-bold">For Queries</p>
+          <p class="font-serif-d text-lg font-semibold mt-1 placeholder-box inline-block px-2 rounded-md">[Contact Person 1]</p>
+          <p class="text-xs text-gray-500 mt-1 placeholder-box inline-block px-2 py-0.5 rounded-md">[+91 XXXXX XXXXX]</p>
+        </div>
+        <div class="rounded-3xl bg-white border border-[#C9A96A]/30 p-5 text-center">
+          <p class="text-[10px] tracking-[0.25em] uppercase text-[#8C6B2E] font-bold">For Queries</p>
+          <p class="font-serif-d text-lg font-semibold mt-1 placeholder-box inline-block px-2 rounded-md">[Contact Person 2]</p>
+          <p class="text-xs text-gray-500 mt-1 placeholder-box inline-block px-2 py-0.5 rounded-md">[+91 XXXXX XXXXX]</p>
+        </div>
+        <div class="rounded-3xl bg-white border border-[#C9A96A]/30 p-5 text-center">
+          <p class="text-[10px] tracking-[0.25em] uppercase text-[#8C6B2E] font-bold">WhatsApp RSVP</p>
+          <p class="font-serif-d text-lg font-semibold mt-1 placeholder-box inline-block px-2 rounded-md">[WhatsApp Number]</p>
+          <a href="#" onclick="showToast('Add your WhatsApp link here'); return false;" class="text-xs font-bold tracking-widest uppercase text-[#14342B] underline mt-1 inline-block">Chat Now</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="relative bg-[#14342B] text-white overflow-hidden">
+    <div class="absolute inset-0 pattern-dark"></div>
+    <div class="relative max-w-4xl mx-auto px-4 py-16 md:py-20 text-center">
+      <p class="font-arabic text-2xl md:text-3xl text-[#F1D9A0] leading-relaxed" dir="rtl">بَارَكَ اللَّهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ</p>
+      <p class="text-sm text-white/60 italic font-serif-d mt-2">"May Allah bless you both, bless upon you, and join you together in goodness."</p>
+
+      <div class="flex items-center justify-center gap-4 my-8">
+        <span class="ornament-line w-24"></span>
+        <span class="w-12 h-12 rounded-full border border-[#C9A96A]/60 bg-white/5 flex items-center justify-center font-script text-2xl gold-text">G&R</span>
+        <span class="ornament-line w-24"></span>
+      </div>
+
+      <p class="font-script text-5xl md:text-6xl gold-text leading-none">Mohammad Gufran & Rehab Fatema</p>
+      <p class="text-xs tracking-[0.35em] uppercase text-white/60 mt-4">13 January 2027 • Ahmedabad • Bhavnagar</p>
+
+      <p class="text-sm text-white/70 mt-8 leading-relaxed max-w-xl mx-auto">We can't wait to celebrate with you! Thank you for your love, duas and presence on our special day.</p>
+
+      <div class="mt-8 flex flex-wrap justify-center gap-3">
+        <button onclick="shareInvite()" class="px-6 py-3 rounded-full bg-[#C9A96A] text-white text-xs tracking-[0.2em] uppercase font-bold hover:bg-[#B8934A] transition flex items-center gap-2">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          Share Invitation
+        </button>
+        <a href="#home" class="px-6 py-3 rounded-full border border-white/30 text-white text-xs tracking-[0.2em] uppercase font-bold hover:bg-white/10 transition">Back to Top</a>
+      </div>
+
+      <div class="mt-12 pt-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-white/40">
+        <p>With love, <span class="text-[#F1D9A0]">Sundrani Family</span> & Fatema Family</p>
+        <p>Designed with duas • <span class="placeholder-box px-2 py-0.5 rounded-md border-[#C9A96A]/40 bg-white/5 text-white/60">[Add Your Credit / Hashtag #GufranWedsRehab]</span></p>
+      </div>
+    </div>
+  </footer>
+</main>
+
+<!-- TOAST -->
+<div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[90] bg-[#14342B] text-[#F1D9A0] px-6 py-3.5 rounded-full shadow-2xl text-sm font-medium flex items-center gap-2 opacity-0 pointer-events-none transition-all duration-500 translate-y-4 max-w-[92vw] text-center">
+  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0"><path d="M20 6 9 17l-5-5"/></svg>
+  <span id="toastText">Done</span>
+</div>
+
+<script>
+// ---------- Envelope Open ----------
+const overlay = document.getElementById('envelopeOverlay');
+const wrap = document.getElementById('envelopeWrap');
+const openBtn = document.getElementById('openBtn');
+const nav = document.getElementById('topNav');
+let opened = false;
+
+openBtn.addEventListener('click', () => {
+  if (opened) return;
+  opened = true;
+  wrap.classList.add('envelope-open');
+  openBtn.style.opacity = '0';
+  openBtn.style.pointerEvents = 'none';
+  setTimeout(() => {
+    overlay.style.transition = 'opacity 0.9s ease, transform 0.9s ease';
+    overlay.style.opacity = '0';
+    overlay.style.transform = 'scale(1.04)';
+    setTimeout(() => {
+      overlay.style.display = 'none';
+      nav.style.transform = 'translateY(0)';
+      document.body.style.overflow = '';
+      startPetals();
+      showToast('Bismillah — Welcome to the invitation');
+    }, 900);
+  }, 700);
+});
+document.body.style.overflow = 'hidden';
+
+// ---------- Countdown (to Mehfil: 12 Jan 2027 20:00 IST) ----------
+const target = new Date('2027-01-12T20:00:00+05:30').getTime();
+function pad(n){ return String(n).padStart(2,'0'); }
+function updateCountdown(){
+  const now = Date.now();
+  let diff = target - now;
+  if (diff < 0) diff = 0;
+  const d = Math.floor(diff / 86400000);
+  const h = Math.floor(diff / 3600000) % 24;
+  const m = Math.floor(diff / 60000) % 60;
+  const s = Math.floor(diff / 1000) % 60;
+  document.getElementById('cdDays').textContent = pad(d);
+  document.getElementById('cdHours').textContent = pad(h);
+  document.getElementById('cdMins').textContent = pad(m);
+  document.getElementById('cdSecs').textContent = pad(s);
+}
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+// ---------- Scroll Reveal ----------
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => observer.observe(el));
+
+// ---------- Petals Canvas ----------
+const canvas = document.getElementById('petals');
+const ctx = canvas.getContext('2d');
+let petals = [], petalRunning = false;
+function resizeCanvas(){ canvas.width = innerWidth; canvas.height = innerHeight; }
+resizeCanvas();
+addEventListener('resize', resizeCanvas);
+function makePetal(){
+  return {
+    x: Math.random() * canvas.width,
+    y: -20 - Math.random() * 120,
+    size: 5 + Math.random() * 9,
+    speedY: 0.4 + Math.random() * 1.1,
+    speedX: -0.4 + Math.random() * 0.8,
+    angle: Math.random() * Math.PI * 2,
+    spin: -0.02 + Math.random() * 0.04,
+    alpha: 0.35 + Math.random() * 0.45,
+    hue: Math.random() > 0.5 ? '201,169,106' : '232,180,160'
+  };
+}
+function drawPetals(){
+  if (!petalRunning) return;
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  petals.forEach((p,i) => {
+    p.y += p.speedY; p.x += p.speedX + Math.sin(p.y * 0.02) * 0.4; p.angle += p.spin;
+    if (p.y > canvas.height + 30) petals[i] = makePetal();
+    ctx.save();
+    ctx.translate(p.x, p.y);
+    ctx.rotate(p.angle);
+    ctx.globalAlpha = p.alpha;
+    ctx.fillStyle = `rgba(${p.hue},1)`;
+    ctx.beginPath();
+    ctx.ellipse(0,0,p.size, p.size*0.55, 0, 0, Math.PI*2);
+    ctx.fill();
+    ctx.restore();
+  });
+  requestAnimationFrame(drawPetals);
+}
+function startPetals(){
+  if (petalRunning) return;
+  petalRunning = true;
+  petals = Array.from({length: 28}, () => { const p = makePetal(); p.y = Math.random()*canvas.height; return p; });
+  drawPetals();
+}
+
+// ---------- Toast ----------
+let toastTimer;
+function showToast(msg){
+  const t = document.getElementById('toast');
+  document.getElementById('toastText').textContent = msg;
+  t.style.opacity = '1'; t.style.transform = 'translate(-50%,0)'; t.style.pointerEvents = 'auto';
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { t.style.opacity='0'; t.style.transform='translate(-50%,16px)'; t.style.pointerEvents='none'; }, 3200);
+}
+
+// ---------- Copy ----------
+function copyText(text){
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(text).then(() => showToast('Address copied to clipboard'));
+  } else {
+    const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); showToast('Address copied'); } catch(e){ showToast(text); }
+    ta.remove();
+  }
+}
+
+// ---------- ICS Calendar ----------
+function downloadICS(title, startUTC, endUTC, location, desc){
+  const ics = [
+    'BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//GufranWedsRehab//EN','BEGIN:VEVENT',
+    'UID:' + Date.now() + '@gufranrehab','DTSTAMP:' + new Date().toISOString().replace(/[-:]/g,'').split('.')[0] + 'Z',
+    'DTSTART:' + startUTC, 'DTEND:' + endUTC,
+    'SUMMARY:' + title, 'LOCATION:' + location, 'DESCRIPTION:' + desc,
+    'END:VEVENT','END:VCALENDAR'
+  ].join('\r\n');
+  const blob = new Blob([ics], {type:'text/calendar'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href = url; a.download = title.replace(/[^a-z0-9]/gi,'_') + '.ics';
+  document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+  showToast('Calendar file downloaded');
+}
+function addToCalendarMain(){
+  downloadICS('Wedding — Mohammad Gufran weds Rehab Fatema','20270112T143000Z','20270114T180000Z','Ahmedabad & Bhavnagar, Gujarat','Wedding celebrations of Mohammad Gufran & Rehab Fatema. Mehfil 12 Jan, Nikah & Dinner 13 Jan, Walima 13 Jan 2027.');
+}
+
+// ---------- Share ----------
+function shareInvite(){
+  const data = { title: 'Mohammad Gufran weds Rehab Fatema — 13 Jan 2027', text: 'You are invited! Mohammad Gufran weds Rehab Fatema on 13 January 2027. Mehfil 12 Jan (Ahmedabad), Nikah & Dinner 13 Jan (Bhavnagar).', url: location.href };
+  if (navigator.share) { navigator.share(data).catch(()=>{}); }
+  else if (navigator.clipboard) { navigator.clipboard.writeText(data.text + ' ' + data.url); showToast('Invitation link copied — share it with loved ones'); }
+  else { showToast('Copy this page link to share'); }
+}
+document.getElementById('shareBtn').addEventListener('click', shareInvite);
+
+// ---------- Music Toggle ----------
+const music = document.getElementById('bgMusic');
+const musicBtn = document.getElementById('musicBtn');
+let musicOn = false;
+musicBtn.addEventListener('click', async () => {
+  try {
+    if (!musicOn) { await music.play(); musicOn = true; musicBtn.classList.add('bg-[#C9A96A]','text-white'); showToast('Music on — replace audio src with your nasheed'); }
+    else { music.pause(); musicOn = false; musicBtn.classList.remove('bg-[#C9A96A]','text-white'); showToast('Music paused'); }
+  } catch(e) { showToast('Add your music file in the audio tag to enable playback'); }
+});
+
+// ---------- RSVP ----------
+const form = document.getElementById('rsvpForm');
+const success = document.getElementById('rsvpSuccess');
+form.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const name = document.getElementById('rsvpName').value.trim();
+  const phone = document.getElementById('rsvpPhone').value.trim();
+  const attend = document.querySelector('input[name="attend"]:checked').value;
+  const guests = document.getElementById('rsvpGuests').value;
+  const evt = document.getElementById('rsvpEvent').value;
+  const msg = document.getElementById('rsvpMsg').value.trim();
+  const record = { name, phone, attend, guests, evt, msg, at: new Date().toISOString() };
+  try {
+    const all = JSON.parse(localStorage.getItem('gufranRehabRSVP') || '[]');
+    all.push(record); localStorage.setItem('gufranRehabRSVP', JSON.stringify(all));
+  } catch(err){}
+  document.getElementById('successText').textContent = `${name}, JazakAllah Khair for your response. You have ${attend.toLowerCase()} for ${evt} (${guests} guest${guests==='1'?'':'s'}). We look forward to celebrating with you, InshaAllah.`;
+  form.classList.add('hidden'); success.classList.remove('hidden');
+  showToast('RSVP received — JazakAllah Khair!');
+});
+function resetRSVP(){ form.reset(); form.classList.remove('hidden'); success.classList.add('hidden'); }
+
+// Nav shadow on scroll
+addEventListener('scroll', () => {
+  if (scrollY > 40) nav.firstElementChild.firstElementChild.classList.add('shadow-xl');
+});
+</script>
+</body>
+</html>
